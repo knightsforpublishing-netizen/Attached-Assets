@@ -76,7 +76,7 @@ export function FormInput({
 
 const styles = StyleSheet.create({
   container: { marginBottom: 12 },
-  label: { fontSize: 13, fontFamily: "Inter_500Medium", marginBottom: 6 },
+  label: { fontSize: 13, fontFamily: "Tajawal_500Medium", marginBottom: 6 },
   inputWrapper: {
     flexDirection: "row",
     alignItems: "center",
@@ -88,10 +88,10 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 15,
-    fontFamily: "Inter_400Regular",
+    fontFamily: "Tajawal_400Regular",
     paddingVertical: 12,
   },
   eyeIcon: { padding: 4 },
   rightElement: { marginLeft: 8 },
-  error: { fontSize: 12, marginTop: 4, fontFamily: "Inter_400Regular" },
+  error: { fontSize: 12, marginTop: 4, fontFamily: "Tajawal_400Regular" },
 });

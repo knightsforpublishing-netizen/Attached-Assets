@@ -74,11 +74,11 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     gap: 4,
   },
-  dateText: { fontSize: 12, fontFamily: "Inter_600SemiBold" },
-  complaint: { fontSize: 15, fontFamily: "Inter_600SemiBold" },
+  dateText: { fontSize: 12, fontFamily: "Tajawal_700Bold" },
+  complaint: { fontSize: 15, fontFamily: "Tajawal_700Bold" },
   row: { flexDirection: "row", alignItems: "center" },
-  doctor: { fontSize: 13, fontFamily: "Inter_400Regular" },
-  diagnosis: { fontSize: 13, fontFamily: "Inter_400Regular", color: "#64748b" },
+  doctor: { fontSize: 13, fontFamily: "Tajawal_400Regular" },
+  diagnosis: { fontSize: 13, fontFamily: "Tajawal_400Regular", color: "#64748b" },
   referralBadge: {
     flexDirection: "row",
     alignItems: "center",
@@ -87,5 +87,5 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
     borderRadius: 6,
   },
-  referralText: { fontSize: 11, fontFamily: "Inter_600SemiBold" },
+  referralText: { fontSize: 11, fontFamily: "Tajawal_700Bold" },
 });

@@ -264,11 +264,11 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   backBtn: { width: 40, height: 40, alignItems: "center", justifyContent: "center" },
-  headerTitle: { color: "#fff", fontSize: 17, fontFamily: "Inter_600SemiBold" },
+  headerTitle: { color: "#fff", fontSize: 17, fontFamily: "Tajawal_700Bold" },
   scroll: { padding: 16, gap: 12, paddingBottom: Platform.OS === "web" ? 50 : 32 },
   section: { borderRadius: 14, borderWidth: 1, padding: 16, gap: 0 },
-  sectionTitle: { fontSize: 14, fontFamily: "Inter_600SemiBold", marginBottom: 14 },
-  label: { fontSize: 13, fontFamily: "Inter_500Medium", marginBottom: 8 },
+  sectionTitle: { fontSize: 14, fontFamily: "Tajawal_700Bold", marginBottom: 14 },
+  label: { fontSize: 13, fontFamily: "Tajawal_500Medium", marginBottom: 8 },
   genderRow: { flexDirection: "row", gap: 12, marginBottom: 12 },
   genderBtn: {
     flex: 1,
@@ -280,8 +280,8 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderWidth: 1.5,
   },
-  genderText: { fontSize: 15, fontFamily: "Inter_500Medium" },
-  errorText: { fontSize: 12, marginTop: -8, marginBottom: 8, fontFamily: "Inter_400Regular" },
+  genderText: { fontSize: 15, fontFamily: "Tajawal_500Medium" },
+  errorText: { fontSize: 12, marginTop: -8, marginBottom: 8, fontFamily: "Tajawal_400Regular" },
   saveBtn: {
     flexDirection: "row",
     alignItems: "center",
@@ -291,5 +291,5 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     marginTop: 8,
   },
-  saveBtnText: { color: "#fff", fontSize: 17, fontFamily: "Inter_600SemiBold" },
+  saveBtnText: { color: "#fff", fontSize: 17, fontFamily: "Tajawal_700Bold" },
 });

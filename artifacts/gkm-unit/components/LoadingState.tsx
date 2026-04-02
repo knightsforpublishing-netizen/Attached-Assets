@@ -18,5 +18,5 @@ export function LoadingState({ message = "جارٍ التحميل..." }: Loading
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12 },
-  text: { fontSize: 14, fontFamily: "Inter_400Regular" },
+  text: { fontSize: 14, fontFamily: "Tajawal_400Regular" },
 });

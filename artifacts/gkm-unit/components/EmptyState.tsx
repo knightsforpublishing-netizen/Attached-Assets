@@ -27,6 +27,6 @@ export function EmptyState({ icon, title, subtitle }: EmptyStateProps) {
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: "center", justifyContent: "center", padding: 32, gap: 12 },
   iconBox: { width: 72, height: 72, borderRadius: 36, alignItems: "center", justifyContent: "center" },
-  title: { fontSize: 17, fontFamily: "Inter_600SemiBold", textAlign: "center" },
-  subtitle: { fontSize: 14, fontFamily: "Inter_400Regular", textAlign: "center", lineHeight: 20 },
+  title: { fontSize: 17, fontFamily: "Tajawal_700Bold", textAlign: "center" },
+  subtitle: { fontSize: 14, fontFamily: "Tajawal_400Regular", textAlign: "center", lineHeight: 20 },
 });

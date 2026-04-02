@@ -16,8 +16,8 @@ import { useColors } from "@/hooks/useColors";
 import { useAuth } from "@/contexts/AuthContext";
 import { FormInput } from "@/components/FormInput";
 
-const DEMO_EMAIL = "lordsosox4@gmail.com";
-const DEMO_PASSWORD = "12345678";
+const DEMO_EMAIL = "demo.gkm@gmail.com";
+const DEMO_PASSWORD = "demo1234";
 
 export default function LoginScreen() {
   const colors = useColors();

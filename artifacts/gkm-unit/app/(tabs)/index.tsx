@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { Feather } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useColors } from "@/hooks/useColors";
@@ -57,9 +57,11 @@ export default function PatientsListScreen() {
     }
   }, [session]);
 
-  useEffect(() => {
-    fetchPatients();
-  }, [fetchPatients]);
+  useFocusEffect(
+    useCallback(() => {
+      fetchPatients();
+    }, [fetchPatients])
+  );
 
   const onRefresh = () => {
     setRefreshing(true);

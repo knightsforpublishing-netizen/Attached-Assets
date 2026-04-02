@@ -152,6 +152,47 @@ export default function PatientProfileScreen() {
             </View>
           )}
 
+          {(patient.brief_history || patient.examination || patient.diagnosis || patient.investigations) && (
+            <View style={[styles.clinicalSection, { borderTopColor: colors.border }]}>
+              {patient.diagnosis && (
+                <View style={styles.clinicalItem}>
+                  <View style={styles.clinicalLabelRow}>
+                    <Feather name="clipboard" size={13} color={colors.primary} />
+                    <Text style={[styles.clinicalLabel, { color: colors.primary }]}>التشخيص</Text>
+                  </View>
+                  <Text style={[styles.clinicalValue, { color: colors.foreground }]}>{patient.diagnosis}</Text>
+                </View>
+              )}
+              {patient.brief_history && (
+                <View style={styles.clinicalItem}>
+                  <View style={styles.clinicalLabelRow}>
+                    <Feather name="book-open" size={13} color={colors.primary} />
+                    <Text style={[styles.clinicalLabel, { color: colors.primary }]}>السيرة المرضية الموجزة</Text>
+                  </View>
+                  <Text style={[styles.clinicalValue, { color: colors.foreground }]}>{patient.brief_history}</Text>
+                </View>
+              )}
+              {patient.examination && (
+                <View style={styles.clinicalItem}>
+                  <View style={styles.clinicalLabelRow}>
+                    <Feather name="activity" size={13} color={colors.primary} />
+                    <Text style={[styles.clinicalLabel, { color: colors.primary }]}>الفحص السريري</Text>
+                  </View>
+                  <Text style={[styles.clinicalValue, { color: colors.foreground }]}>{patient.examination}</Text>
+                </View>
+              )}
+              {patient.investigations && (
+                <View style={styles.clinicalItem}>
+                  <View style={styles.clinicalLabelRow}>
+                    <Feather name="search" size={13} color={colors.primary} />
+                    <Text style={[styles.clinicalLabel, { color: colors.primary }]}>الفحوصات والتحاليل</Text>
+                  </View>
+                  <Text style={[styles.clinicalValue, { color: colors.foreground }]}>{patient.investigations}</Text>
+                </View>
+              )}
+            </View>
+          )}
+
           <View style={styles.statsRow}>
             <View style={[styles.stat, { backgroundColor: colors.primaryLight }]}>
               <Text style={[styles.statNum, { color: colors.primaryDark }]}>{visits.length}</Text>
@@ -290,6 +331,11 @@ const styles = StyleSheet.create({
   allergyText: { fontSize: 13, fontFamily: "Tajawal_500Medium", flex: 1 },
   notesBox: { width: "100%", padding: 12, borderRadius: 10 },
   notesText: { fontSize: 13, fontFamily: "Tajawal_400Regular", lineHeight: 20 },
+  clinicalSection: { width: "100%", borderTopWidth: 1, paddingTop: 10, gap: 10 },
+  clinicalItem: { width: "100%", gap: 4 },
+  clinicalLabelRow: { flexDirection: "row", alignItems: "center", gap: 5 },
+  clinicalLabel: { fontSize: 12, fontFamily: "Tajawal_700Bold" },
+  clinicalValue: { fontSize: 14, fontFamily: "Tajawal_400Regular", lineHeight: 22 },
   statsRow: { flexDirection: "row", gap: 12, width: "100%", marginTop: 4 },
   stat: { flex: 1, alignItems: "center", paddingVertical: 12, borderRadius: 12 },
   statNum: { fontSize: 22, fontFamily: "Tajawal_800ExtraBold" },

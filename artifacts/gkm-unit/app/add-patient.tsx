@@ -33,6 +33,10 @@ export default function AddPatientScreen() {
     national_id: "",
     chronic_diseases: "",
     drug_allergies: "",
+    brief_history: "",
+    examination: "",
+    diagnosis: "",
+    investigations: "",
     notes: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -78,6 +82,10 @@ export default function AddPatientScreen() {
         national_id: form.national_id.trim() || null,
         chronic_diseases: chronic.length > 0 ? chronic : null,
         drug_allergies: form.drug_allergies.trim() || null,
+        brief_history: form.brief_history.trim() || null,
+        examination: form.examination.trim() || null,
+        diagnosis: form.diagnosis.trim() || null,
+        investigations: form.investigations.trim() || null,
         notes: form.notes.trim() || null,
         created_by: supabaseUser?.id ?? null,
       };
@@ -235,6 +243,42 @@ export default function AddPatientScreen() {
             placeholder="أي ملاحظات إضافية"
             value={form.notes}
             onChangeText={set("notes")}
+            multiline
+            numberOfLines={3}
+          />
+        </View>
+
+        <View style={[styles.section, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <Text style={[styles.sectionTitle, { color: colors.primary }]}>السيرة المرضية والفحص</Text>
+          <FormInput
+            label="السيرة المرضية الموجزة"
+            placeholder="ملخص تاريخ المريض المرضي..."
+            value={form.brief_history}
+            onChangeText={set("brief_history")}
+            multiline
+            numberOfLines={4}
+          />
+          <FormInput
+            label="الفحص السريري"
+            placeholder="نتائج الفحص الجسدي..."
+            value={form.examination}
+            onChangeText={set("examination")}
+            multiline
+            numberOfLines={4}
+          />
+          <FormInput
+            label="التشخيص"
+            placeholder="التشخيص الرئيسي للمريض..."
+            value={form.diagnosis}
+            onChangeText={set("diagnosis")}
+            multiline
+            numberOfLines={3}
+          />
+          <FormInput
+            label="الفحوصات والتحاليل"
+            placeholder="الفحوصات المطلوبة أو المنجزة..."
+            value={form.investigations}
+            onChangeText={set("investigations")}
             multiline
             numberOfLines={3}
           />

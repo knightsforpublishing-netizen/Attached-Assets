@@ -21,6 +21,10 @@ export interface Patient {
   national_id?: string;
   chronic_diseases?: string[];
   drug_allergies?: string;
+  brief_history?: string;
+  examination?: string;
+  diagnosis?: string;
+  investigations?: string;
   notes?: string;
   created_by?: string;
   created_at: string;

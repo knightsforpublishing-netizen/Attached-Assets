@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "وحدة GKM",
+    "slug": "gkm-unit",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "gkm-unit",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0d9488"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "يتيح التطبيق التقاط صور للوثائق الطبية",
+        "NSPhotoLibraryUsageDescription": "يتيح التطبيق اختيار صور من المعرض لرفعها كوثائق طبية",
+        "NSPhotoLibraryAddUsageDescription": "يتيح التطبيق حفظ الوثائق الطبية"
+      }
+    },
+    "android": {
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/images/icon.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "origin": "https://replit.com/"
+        }
+      ],
+      "expo-font",
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "يتيح التطبيق اختيار صور من المعرض لرفعها كوثائق طبية.",
+          "cameraPermission": "يتيح التطبيق التقاط صور للوثائق الطبية."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "R9yNDtwyShL4P9nR15eya"
+uri = "file://artifacts/gkm-unit/assets/images/icon.png"
+type = "image"
+title = "GKM medical app icon"

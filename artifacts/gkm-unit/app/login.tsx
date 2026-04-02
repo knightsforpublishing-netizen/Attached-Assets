@@ -11,9 +11,13 @@ import {
 } from "react-native";
 import { Redirect } from "expo-router";
 import * as Haptics from "expo-haptics";
+import { Feather } from "@expo/vector-icons";
 import { useColors } from "@/hooks/useColors";
 import { useAuth } from "@/contexts/AuthContext";
 import { FormInput } from "@/components/FormInput";
+
+const DEMO_EMAIL = "demo@gkm.health";
+const DEMO_PASSWORD = "demo1234";
 
 export default function LoginScreen() {
   const colors = useColors();
@@ -49,6 +53,13 @@ export default function LoginScreen() {
     } else {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     }
+  };
+
+  const fillDemo = () => {
+    setEmail(DEMO_EMAIL);
+    setPassword(DEMO_PASSWORD);
+    setErrors({});
+    Haptics.selectionAsync();
   };
 
   return (
@@ -103,6 +114,30 @@ export default function LoginScreen() {
           </TouchableOpacity>
         </View>
 
+        {/* Demo credentials */}
+        <TouchableOpacity
+          style={[styles.demoBox, { backgroundColor: colors.primaryLight, borderColor: colors.primary + "40" }]}
+          onPress={fillDemo}
+          activeOpacity={0.75}
+        >
+          <View style={styles.demoHeader}>
+            <Feather name="zap" size={14} color={colors.primaryDark} />
+            <Text style={[styles.demoTitle, { color: colors.primaryDark }]}>بيانات تجريبية</Text>
+            <Text style={[styles.demoTap, { color: colors.primary }]}>اضغط للملء التلقائي</Text>
+          </View>
+          <View style={[styles.demoRow, { borderTopColor: colors.primary + "20" }]}>
+            <View style={styles.demoField}>
+              <Text style={[styles.demoLabel, { color: colors.primary }]}>البريد الإلكتروني</Text>
+              <Text style={[styles.demoValue, { color: colors.primaryDark }]}>{DEMO_EMAIL}</Text>
+            </View>
+            <View style={[styles.demoDivider, { backgroundColor: colors.primary + "30" }]} />
+            <View style={styles.demoField}>
+              <Text style={[styles.demoLabel, { color: colors.primary }]}>كلمة المرور</Text>
+              <Text style={[styles.demoValue, { color: colors.primaryDark }]}>{DEMO_PASSWORD}</Text>
+            </View>
+          </View>
+        </TouchableOpacity>
+
         <Text style={[styles.footer, { color: colors.mutedForeground }]}>
           للوصول يرجى التواصل مع مدير الوحدة
         </Text>
@@ -130,7 +165,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     padding: 20,
-    marginBottom: 24,
+    marginBottom: 16,
   },
   cardTitle: { fontSize: 20, fontFamily: "Tajawal_800ExtraBold", marginBottom: 20, textAlign: "center" },
   loginBtn: {
@@ -140,5 +175,31 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   loginBtnText: { color: "#fff", fontSize: 16, fontFamily: "Tajawal_700Bold" },
+  demoBox: {
+    borderRadius: 14,
+    borderWidth: 1,
+    marginBottom: 20,
+    overflow: "hidden",
+  },
+  demoHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  demoTitle: { fontSize: 13, fontFamily: "Tajawal_700Bold", flex: 1 },
+  demoTap: { fontSize: 11, fontFamily: "Tajawal_400Regular" },
+  demoRow: {
+    flexDirection: "row",
+    borderTopWidth: 1,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    gap: 0,
+  },
+  demoField: { flex: 1, gap: 2 },
+  demoLabel: { fontSize: 11, fontFamily: "Tajawal_500Medium" },
+  demoValue: { fontSize: 14, fontFamily: "Tajawal_700Bold" },
+  demoDivider: { width: 1, marginHorizontal: 12 },
   footer: { textAlign: "center", fontSize: 13, fontFamily: "Tajawal_400Regular" },
 });
